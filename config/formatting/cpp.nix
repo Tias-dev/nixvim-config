@@ -1,4 +1,9 @@
-{config, lib, pkgs, ...}: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
   plugins.conform-nvim = lib.mkIf config.cpp.enable {
     settings = {
       formatters_by_ft = rec {
@@ -9,4 +14,3 @@
   };
   extraPackages = with pkgs; [clang-tools];
 }
-
