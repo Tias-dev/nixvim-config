@@ -5,8 +5,9 @@
   ...
 }: {
   options.arduino.enable = lib.mkEnableOption "Arduino support";
-  config = lib.mkIf config.arduino.enable {
-    lsp.servers.arduino_language_server = {
+  config = {
+    arduino.enable = lib.mkDefault (false || config.all-langs.enable);
+    lsp.servers.arduino_language_server = lib.mkIf config.arduino.enable {
       enable = true;
       config = {
         capabilities = {
@@ -18,15 +19,15 @@
       };
     };
 
-    cpp.enable = true;
+    cpp.enable = lib.mkIf config.arduino.enable true;
 
-    plugins.treesitter = {
+    plugins.treesitter = lib.mkIf config.arduino.enable {
       grammarPackages = with config.plugins.treesitter.package.builtGrammars; [
         arduino
       ];
     };
-    extraPackages = with pkgs; [
+    extraPackages = lib.mkIf config.arduino.enable (with pkgs; [
       arduino-cli
-    ];
+    ]);
   };
 }
