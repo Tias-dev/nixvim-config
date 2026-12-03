@@ -9,7 +9,7 @@
       options = {
         enable = lib.mkOption {
           type = lib.types.bool;
-          default = true;
+          default = false;
           description = "whether enable harpoon bufferline integration";
         };
         auto-pin-harpooned-buffers = lib.mkEnableOption "Automatically pin harpooned buffers when nvim is opened";

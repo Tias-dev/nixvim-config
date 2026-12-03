@@ -1,5 +1,7 @@
 {keyLib, ...}: {
-  plugins.snacks.settings.picker.enable = true;
+  plugins.snacks = {
+    settings.picker.enable = true;
+  };
   keymaps = with keyLib; [
     (baseDesc "<leader>ff" "<cmd>lua Snacks.picker.files()<cr>" "Find files")
     (baseDesc "<leader>fb" "<cmd>lua Snacks.picker.buffers()<cr>" "Find buffers")
@@ -18,7 +20,8 @@
 
     (baseDesc "<leader>ss" "<cmd>lua Snacks.picker.lsp_symbols()<cr>" "Lsp symbols")
     (baseDesc "<leader>sS" "<cmd>lua Snacks.picker.lsp_workspace_symbols()<cr>" "Lsp workspace symbols")
-    (baseDesc "<leader>sr" "<cmd>lua Snacks.picker.resume()<cr>" "Restore last search")
+    (baseDesc "<leader>sR" "<cmd>lua Snacks.picker.resume()<cr>" "Restore last search")
+    (baseDesc "<leader>sr" "<cmd>lua Snacks.picker.registers()<cr>" "Search registers")
 
     (baseDesc "<leader>sb" "<cmd>lua Snacks.picker.lines()<cr>" "Pick buffer lines")
     (baseDesc "<leader>sB" "<cmd>lua Snacks.picker.grep_buffers()<cr>" "Grep opened buffers")
