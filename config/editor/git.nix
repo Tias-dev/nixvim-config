@@ -49,6 +49,7 @@ in {
     (baseDesc "<leader>gq" "<cmd>Gitsigns setqflist<cr>" "(qfixlist) select hunk")
     (baseDesc "<leader>gl" "<cmd>Gitsigns setloclist<cr>" "(loclist) select hunk")
     (baseDesc "<leader>gl" "<cmd>Gitsigns setloclist<cr>" "(loclist) select hunk")
+    (baseDesc "<leader>gr" "<cmd>Gitsigns reset_hunk<cr>" "reset changed hunk")
 
     (baseDesc "<leader>ub" "<cmd>Gitsigns toggle_current_line_blame<cr>" "(git) blame line")
     (baseDesc "<leader>us" "<cmd>Gitsigns toggle_signs<cr>" "(git) show git signs")
