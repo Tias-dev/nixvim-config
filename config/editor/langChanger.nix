@@ -39,19 +39,19 @@
           if config.langChanger.preset == "niri"
           then "niri msg keyboard-layouts | grep '*' | awk '{print $2}' | tr -d '\\n'"
           else if config.langChanger.preset == "umbriel"
-          then "umbriel keyboard-layouts --json | jq '.current_index' | tr -d '\\n'"
+          then "umbriel keyboard-layouts --json | jq '.current_index + 1' | tr -d '\\n'"
           else throw "Undefined not custom preset: " + config.langChanger.preset;
         setLayout =
           if config.langChanger.preset == "niri"
           then "niri msg action switch-layout"
           else if config.langChanger.preset == "umbriel"
-          then "umbriel keyboard-layouts-set"
+          then "umbriel msg keyboard-layout-set"
           else throw "Undefined not custom preset: " + config.langChanger.preset;
         defaultLayoutId =
           if config.langChanger.preset == "niri"
           then "0"
           else if config.langChanger.preset == "umbriel"
-          then "0"
+          then "1"
           else throw "Undefined not custom preset: " + config.langChanger.preset;
       }
     );
